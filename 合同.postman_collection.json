@@ -1,0 +1,431 @@
+{
+  "info": {
+    "_postman_id": "60fb2302-099d-4233-9af2-df2b9f9a37c3",
+    "name": "合同",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54156965",
+    "_collection_link": "https://go.postman.co/collection/54156965-60fb2302-099d-4233-9af2-df2b9f9a37c3?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01获取验证码",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();\r",
+              "pm.globals.set(\"uuid\",jsonData.uuid)\r",
+              "\r",
+              "//断言响应状态码为200\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://kdtx-test.itheima.net/api/captchaImage",
+          "protocol": "http",
+          "host": [
+            "kdtx-test",
+            "itheima",
+            "net"
+          ],
+          "path": [
+            "api",
+            "captchaImage"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02登录",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();\r",
+              "pm.globals.set(\"token\", jsonData.token);\r",
+              "\r",
+              "//断言msg是否为“操作成功”\r",
+              "pm.test(\"Your test name\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.msg).to.eql(\"操作成功\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\" : \"admin\",\r\n    \"password\" : \"HM_2023_test\",\r\n    \"code\": \"2\",\r\n    \"uuid\": \"{{uuid}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://kdtx-test.itheima.net/api/login",
+          "protocol": "http",
+          "host": [
+            "kdtx-test",
+            "itheima",
+            "net"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03新增课程 (用来辅助测试新增合同)",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"231581\",\r\n    \"subject\": \"6\",\r\n    \"price\": 899,\r\n    \"applicablePerson\": \"2\",\r\n    \"info\": \"23158\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://kdtx-test.itheima.net/api/clues/course?",
+          "protocol": "http",
+          "host": [
+            "kdtx-test",
+            "itheima",
+            "net"
+          ],
+          "path": [
+            "api",
+            "clues",
+            "course"
+          ],
+          "query": [
+            {
+              "key": "",
+              "value": null
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "查询课程列表",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();\r",
+              "pm.globals.set(\"courseId\", jsonData.rows[0].id);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://kdtx-test.itheima.net/api/clues/course/list?name=23158&subject=6&price=899&applicablePerson=2&info=23158",
+          "protocol": "http",
+          "host": [
+            "kdtx-test",
+            "itheima",
+            "net"
+          ],
+          "path": [
+            "api",
+            "clues",
+            "course",
+            "list"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "23158"
+            },
+            {
+              "key": "subject",
+              "value": "6"
+            },
+            {
+              "key": "price",
+              "value": "899"
+            },
+            {
+              "key": "applicablePerson",
+              "value": "2"
+            },
+            {
+              "key": "info",
+              "value": "23158"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "合同上传",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();\r",
+              "pm.globals.set(\"fileName\",jsonData.fileName);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "multipart/form-data",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "uuid": "a8501982-cce0-4ceb-a332-9f3cf2b151f1",
+              "src": "postman-cloud:///1f13df56-61ee-4a60-bc40-122a8a439714"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://kdtx-test.itheima.net/api/common/upload",
+          "protocol": "http",
+          "host": [
+            "kdtx-test",
+            "itheima",
+            "net"
+          ],
+          "path": [
+            "api",
+            "common",
+            "upload"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "新增合同",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"YH测试888\",\r\n    \"phone\": \"13500099247\",\r\n    \"contractNo\": \"HT{{$randomBankAccount}}\",\r\n    \"subject\": \"6\",\r\n    \"courseId\": {{courseId}},\r\n    \"channel\": \"1\",\r\n    \"activityId\": 247,\r\n    \"fileName\":\"{{fileName}}\"\r\n}"
+        },
+        "url": {
+          "raw": "http://kdtx-test.itheima.net/api/contract",
+          "protocol": "http",
+          "host": [
+            "kdtx-test",
+            "itheima",
+            "net"
+          ],
+          "path": [
+            "api",
+            "contract"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "查询合同列表",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();\r",
+              "pm.globals.set(\"contractId\",jsonData.rows[0].id);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "http://kdtx-test.itheima.net/api/contract/list?phone=13500099247",
+          "protocol": "http",
+          "host": [
+            "kdtx-test",
+            "itheima",
+            "net"
+          ],
+          "path": [
+            "api",
+            "contract",
+            "list"
+          ],
+          "query": [
+            {
+              "key": "phone",
+              "value": "13500099247"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "删除合同",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "id",
+              "value": "{{contractId}}",
+              "type": "text",
+              "uuid": "8fff261a-5993-4344-848f-f2ca64d7824f"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://kdtx-test.itheima.net/api/contract/remove",
+          "protocol": "http",
+          "host": [
+            "kdtx-test",
+            "itheima",
+            "net"
+          ],
+          "path": [
+            "api",
+            "contract",
+            "remove"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
